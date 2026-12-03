@@ -32,13 +32,13 @@ function onActive(i){active=i;const p=PROJ[i];$('ttl').textContent=p.t;$('live')
 function projHTML(p){const x=p[L],t=T[L];return `<div class="wrap px"><figure class="shot" style="margin:0"><img src="${p.img}" alt="${esc(p.t)}"></figure>
   <div class="txt"><a class="back" href="#">${t.back}</a><h2>${esc(p.t)}</h2><p class="meta">${esc(x.k)} · ${p.year}${p.live?' · '+t.live:''}</p>
   <p class="desc">${esc(x.d)}</p><p class="lbl">${t.tech}</p><ul class="tech">${p.tech.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
-  ${p.url?`<a class="go" href="${esc(p.url)}">${t.visit} ${esc(p.host)}</a>`:`<span class="soon">${t.soon}</span>`}</div></div>`}
+  ${p.url?`<a class="go" href="${esc(p.url)}" target="_blank" rel="noopener">${t.visit} ${esc(p.host)}</a>`:`<span class="soon">${t.soon}</span>`}</div></div>`}
 function aboutHTML(){const t=T[L];return `<div class="wrap px"><div class="txt"><a class="back" href="#">${t.back}</a>
   <p class="sig2" aria-hidden="true">Larissa Volfart</p><h2 class="sr">${t.aboutT}</h2><p class="desc">${t.bio}</p>
   <ul class="facts"><li><span>${t.fStack}</span><span>React, Next.js, Node.js, NestJS, TypeScript, JavaScript, HTML, CSS</span></li>
   <li><span>${t.fLang}</span><span>${t.fLangV}</span></li>
   <li><span>${t.fMail}</span><span><a href="mailto:larissavolfart@gmail.com">larissavolfart@gmail.com</a></span></li>
-  <li><span>${t.fNet}</span><span><a href="https://www.linkedin.com/in/larissa-volfart-rocha/">LinkedIn</a> &nbsp; <a href="https://github.com/larissavolfart">GitHub</a></span></li></ul></div></div>`}
+  <li><span>${t.fNet}</span><span><a href="https://www.linkedin.com/in/larissa-volfart-rocha/" target="_blank" rel="noopener">LinkedIn</a> &nbsp; <a href="https://github.com/larissavolfart" target="_blank" rel="noopener">GitHub</a></span></li></ul></div></div>`}
 
 function renderText(){
   document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=T[L][e.dataset.i]});
