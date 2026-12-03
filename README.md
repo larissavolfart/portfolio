@@ -2,7 +2,7 @@
 
 Personal portfolio of Larissa Volfart, full stack developer.
 
-A minimal one-page site: a liquid glass WebGL carousel shows the projects, each project opens a short page, and an About page lists the stack and contact details. English is the default language, with a Portuguese option.
+A minimal one-page site: a liquid glass WebGL carousel shows the projects, each project opens a short page, and an About page lists the stack and contact details. Portuguese is the default language, with an English option.
 
 ## Stack
 

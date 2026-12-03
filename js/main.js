@@ -21,7 +21,7 @@ const T={pt:{nProj:'Projetos',nSobre:'Sobre',role:'Desenvolvedora full stack',vi
  en:{nProj:'Work',nSobre:'About',role:'Full stack developer',view:'View',back:'Back',tech:'Technologies',visit:'Visit',soon:'Coming soon',live:'Live',of:'of',
   aboutT:'About',bio:'I build web products end to end, from the database to the interface. I came to software from dentistry and healthcare management, and brought precision and care for the people who use what I build. That\'s how I work.',
   fStack:'Stack',fLang:'Languages',fLangV:'Native Portuguese · English',fMail:'Email',fNet:'Elsewhere',nogl:'This carousel needs WebGL, which is unavailable in this browser.'}};
-let L='en';try{if(localStorage.getItem('lv-lang')==='pt')L='pt'}catch(e){}
+let L='pt';try{if(localStorage.getItem('lv-lang')==='en')L='en'}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const pad=n=>String(n).padStart(2,'0');
