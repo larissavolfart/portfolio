@@ -9,10 +9,10 @@ const PROJ=[
   tech:['React','TypeScript','Vite','Books API'],
   pt:{k:'Site interativo',d:'Livraria e cafeteria ilustrada. Livros e cafés ficam em prateleiras por categoria, com dados de API de livros.'},
   en:{k:'Interactive site',d:'An illustrated bookshop and café. Books and coffees sit on shelves by category, with data from a books API.'}},
- {id:'open-gallery',t:'Open Gallery',img:IMG.og,url:'',host:'',live:0,year:'2026',
+ {id:'open-gallery',t:'Open Gallery',img:IMG.og,url:{pt:'https://opengallery.larissavolfart.com.br/pt',en:'https://opengallery.larissavolfart.com.br/en'},host:'opengallery.larissavolfart.com.br',live:1,year:'2026',
   tech:['React','TypeScript','Museum APIs','i18n'],
-  pt:{k:'Em desenvolvimento',d:'Galeria de história da arte construída sobre APIs abertas de museus, com linha do tempo por eras, filtro por cultura e versões em português e inglês.'},
-  en:{k:'In progress',d:'An art history gallery built on open museum APIs, with a timeline by era, a culture filter and Portuguese and English versions.'}}
+  pt:{k:'Galeria de arte',d:'Galeria de história da arte construída sobre APIs abertas de museus, com linha do tempo por eras, filtro por cultura e versões em português e inglês.'},
+  en:{k:'Art gallery',d:'An art history gallery built on open museum APIs, with a timeline by era, a culture filter and Portuguese and English versions.'}}
 ];
 const ITEMS=PROJ.map(p=>({src:p.img,title:p.t,aspect:3/4}));
 const T={pt:{nProj:'Projetos',nSobre:'Sobre',role:'Desenvolvedora full stack',view:'Ver',back:'Voltar',tech:'Tecnologias',visit:'Visitar',soon:'Em breve',live:'No ar',of:'de',
@@ -32,7 +32,7 @@ function onActive(i){active=i;const p=PROJ[i];$('ttl').textContent=p.t;$('live')
 function projHTML(p){const x=p[L],t=T[L];return `<div class="wrap px"><figure class="shot" style="margin:0"><img src="${p.img}" alt="${esc(p.t)}"></figure>
   <div class="txt"><a class="back" href="#">${t.back}</a><h2>${esc(p.t)}</h2><p class="meta">${esc(x.k)} · ${p.year}${p.live?' · '+t.live:''}</p>
   <p class="desc">${esc(x.d)}</p><p class="lbl">${t.tech}</p><ul class="tech">${p.tech.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
-  ${p.url?`<a class="go" href="${esc(p.url)}" target="_blank" rel="noopener">${t.visit} ${esc(p.host)}</a>`:`<span class="soon">${t.soon}</span>`}</div></div>`}
+  ${p.url?`<a class="go" href="${esc(typeof p.url==='object'?p.url[L]:p.url)}" target="_blank" rel="noopener">${t.visit} ${esc(p.host)}</a>`:`<span class="soon">${t.soon}</span>`}</div></div>`}
 function aboutHTML(){const t=T[L];return `<div class="wrap px"><div class="txt"><a class="back" href="#">${t.back}</a>
   <p class="sig2" aria-hidden="true">Larissa Volfart</p><h2 class="sr">${t.aboutT}</h2><p class="desc">${t.bio}</p>
   <ul class="facts"><li><span>${t.fStack}</span><span>React, Next.js, Node.js, NestJS, TypeScript, JavaScript, HTML, CSS</span></li>
