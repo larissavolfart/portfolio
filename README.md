@@ -42,3 +42,9 @@ python3 -m http.server
 ## Credits
 
 The carousel engine is adapted from the [Liquid Glass Carousel](https://componentry.dev/docs/components/liquid-glass-carousel) component by Componentry (MIT License).
+
+## Deploying changes
+
+The site deploys automatically on Cloudflare Pages from `main`.
+
+CSS and JS files are cached by browsers for a long time (see `_headers`), so **every change to a file in `css/` or `js/` must bump its version** in `index.html` (for example `js/main.js?v=4` → `?v=5`). Otherwise visitors keep the old file.
