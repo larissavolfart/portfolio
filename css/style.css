@@ -1,62 +1,515 @@
-:root{color-scheme:light;--bg:#fff;--ink:#141312;--mut:#6f6b66;--line:#eeebe7}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
-.px{padding-inline:max(4vw,18px)}
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
 
-header{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
-.mark{display:flex;align-items:center;min-height:44px}.mark svg{width:26px;height:auto;overflow:visible;stroke:currentColor;stroke-width:18;stroke-linejoin:round;paint-order:stroke}
-nav{display:flex;align-items:center;gap:2px 6px;font-size:14px;font-weight:500;letter-spacing:-.01em}
-nav a,nav button{padding:12px 10px;min-height:44px;display:inline-flex;align-items:center;color:var(--mut);transition:color .2s}
-nav a:hover,nav button:hover,nav a[aria-current=page]{color:var(--ink)}
+:root {
+  color-scheme: light;
+  --color-background: #fff;
+  --color-text: #141312;
+  --color-muted: #6f6b66; /* 5.3:1 contrast on white (WCAG AA) */
+  --color-line: #eeebe7;
 
-/* home: carousel */
-.car{position:fixed;inset:0;background:var(--bg);outline:none;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3vh,30px);padding-top:40px}
-.car .mount{position:relative;height:clamp(280px,42vh,460px);flex:none}.car .mount canvas{display:block;width:100%;height:100%}
-.top{position:relative;z-index:10;display:grid;justify-items:center;pointer-events:none;transition:opacity .5s,transform .5s}
-.car.focus .top{opacity:0;transform:translateY(-12px)}
-.name{margin:0;font-family:Oswald,Geist,sans-serif;font-weight:500;font-size:clamp(30px,7vw,46px);line-height:1.05;letter-spacing:.01em;text-transform:uppercase;color:var(--ink);display:flex;justify-content:center;flex-wrap:wrap}
-.name .w{display:inline-flex;overflow:hidden;padding:0 .12em .06em}
-.name .c{display:inline-block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.75,.15,1) var(--t) forwards}
-@keyframes up{to{transform:none}}
-.role{margin:6px 0 0;font-size:12px;font-weight:300;text-transform:uppercase;letter-spacing:.28em;color:var(--ink);padding-left:.28em}
-.below{display:grid;justify-items:center;gap:4px;pointer-events:none}
-.ttl{margin:0;text-align:center;white-space:nowrap;transition:opacity .5s}
-.ttl{font-family:Oswald,Geist,sans-serif;font-size:20px;font-weight:500;text-transform:uppercase;letter-spacing:.02em}
-.car:not(.ready) .ttl,.car.focus .ttl{opacity:0}
-.view{position:absolute;left:0;top:0;z-index:20;pointer-events:none;font-size:13px;font-weight:500;color:#fff;mix-blend-mode:difference;transform:translate(-100px,-100px)}
-.view span{display:block;transform:translate(20%,30%) scale(0);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s}
-.view.on span{transform:translate(20%,30%) scale(1);opacity:1}
-.fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);padding:24px;text-align:center}
+  --font-body: Geist, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: Oswald, Geist, sans-serif;
+  --font-reading: Inter, Geist, sans-serif;
 
-/* pages (project and about) */
-.page{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
-.page.on{opacity:1;visibility:visible;transition:opacity .5s ease}
-.wrap{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center;max-width:1180px;margin:0 auto;padding-block:96px 56px}
-.shot{aspect-ratio:3/4;max-height:76vh;justify-self:end;width:100%;max-width:520px;border-radius:4px;overflow:hidden;background:var(--line);transform:translateY(16px);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1) .1s,opacity .9s .1s}
-.shot img{width:100%;height:100%;object-fit:cover;display:block}
-.txt{max-width:440px;transform:translateY(16px);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1) .22s,opacity .9s .22s}
-.page.on .shot,.page.on .txt{transform:none;opacity:1}
-.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--mut);margin-bottom:28px}.back:hover{color:var(--ink)}
-.txt h1,.txt h2{margin:0;font-family:Oswald,Geist,sans-serif;font-size:clamp(38px,5vw,56px);font-weight:500;text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
-.meta{margin:10px 0 0;font-size:14px;color:var(--mut)}
-.desc{margin:24px 0 0;font-family:Inter,Geist,sans-serif;font-weight:300;font-size:16px;line-height:1.7;letter-spacing:-.005em;text-wrap:pretty}
-.lbl{margin:30px 0 10px;font-size:13px;color:var(--mut)}
-.tech{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.tech li{font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
-.go{display:inline-block;margin-top:34px;font-size:15px;font-weight:500;border-bottom:1px solid currentColor;padding:8px 0 2px}
-.soon{display:inline-block;margin-top:34px;font-size:14px;color:var(--mut)}
-.about .wrap{grid-template-columns:minmax(0,1fr);max-width:620px;align-items:center}
-.about .txt{max-width:none}
-.about .sig2{font-family:Oswald,Geist,sans-serif;font-size:clamp(38px,5vw,56px);font-weight:500;text-transform:uppercase;line-height:1.02;margin:0}
-.facts{margin:28px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.facts li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
-.facts li span:first-child{color:var(--mut)}
-.facts a{border-bottom:1px solid currentColor}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(max-width:600px){.car .mount{height:clamp(200px,30vh,280px)}}
-@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:80px 48px;align-items:start}.shot{justify-self:stretch;max-width:none;max-height:56vh;aspect-ratio:4/5}.txt{max-width:none}.facts li{grid-template-columns:minmax(0,1fr);gap:2px}}
-@media(prefers-reduced-motion:reduce){.name .c{animation:none;transform:none}.page,.shot,.txt{transition:none}}
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: 16px/1.6 var(--font-body);
+  overflow: hidden; /* the home and the pages are fixed layers; pages scroll themselves */
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Horizontal page margin. */
+.gutter {
+  padding-inline: max(4vw, 18px);
+}
+
+/* Hidden on screen, still read by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 10px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* The stroke thickens the logo's thin lines; paint-order keeps it under the fill. */
+.logo svg {
+  width: 26px;
+  height: auto;
+  overflow: visible;
+  stroke: currentColor;
+  stroke-width: 18;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 2px 6px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+nav a,
+nav button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* comfortable touch target */
+  padding: 12px 10px;
+  color: var(--color-muted);
+  transition: color 0.2s;
+}
+
+nav a:hover,
+nav button:hover,
+nav a[aria-current="page"] {
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   Home: name and carousel
+   ========================================================================== */
+
+.carousel {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(14px, 3vh, 30px);
+  padding-top: 40px;
+  background: var(--color-background);
+  outline: none;
+}
+
+.carousel-stage {
+  position: relative;
+  flex: none;
+  height: clamp(280px, 42vh, 460px);
+}
+
+.carousel-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.intro {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+  transition:
+    opacity 0.5s,
+    transform 0.5s;
+}
+
+.carousel.is-focused .intro {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 7vw, 46px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* Each word is a window; its letters start below it and slide up into view. */
+.name-word {
+  display: inline-flex;
+  overflow: hidden;
+  padding: 0 0.12em 0.06em;
+}
+
+.name-letter {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: letter-rise 0.9s cubic-bezier(0.2, 0.75, 0.15, 1) var(--delay) forwards;
+}
+
+@keyframes letter-rise {
+  to {
+    transform: none;
+  }
+}
+
+.role {
+  margin: 6px 0 0;
+  padding-left: 0.28em; /* balances the letter-spacing after the last letter */
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.carousel-caption {
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.carousel-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity 0.5s;
+}
+
+.carousel:not(.is-ready) .carousel-title,
+.carousel.is-focused .carousel-title {
+  opacity: 0;
+}
+
+/* "View" label that follows the mouse over the panels (moved by GSAP). */
+.view-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  pointer-events: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  mix-blend-mode: difference;
+  transform: translate(-100px, -100px);
+}
+
+.view-cursor span {
+  display: block;
+  opacity: 0;
+  transform: translate(20%, 30%) scale(0);
+  transition:
+    transform 0.3s var(--ease-out),
+    opacity 0.25s;
+}
+
+.view-cursor.is-visible span {
+  opacity: 1;
+  transform: translate(20%, 30%) scale(1);
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Overlay pages (project and about)
+   ========================================================================== */
+
+.page {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow-y: auto;
+  background: var(--color-background);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    visibility 0s 0.5s; /* hide only after fading out */
+}
+
+.page.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s ease;
+}
+
+.page-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 96px);
+  align-items: center;
+  min-height: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-block: 96px 56px;
+}
+
+.page-image {
+  justify-self: end;
+  width: 100%;
+  max-width: 520px;
+  max-height: 76vh;
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--color-line);
+}
+
+.page-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-text {
+  max-width: 440px;
+}
+
+/* Image and text rise in, the text slightly after the image. */
+.page-image,
+.page-text {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    transform 0.9s var(--ease-out) var(--reveal-delay, 0.1s),
+    opacity 0.9s var(--reveal-delay, 0.1s);
+}
+
+.page-text {
+  --reveal-delay: 0.22s;
+}
+
+.page.is-open .page-image,
+.page.is-open .page-text {
+  opacity: 1;
+  transform: none;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 28px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.back-link:hover {
+  color: var(--color-text);
+}
+
+.page-text h2,
+.about-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 56px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.meta {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.description {
+  margin: 24px 0 0;
+  font-family: var(--font-reading);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+
+.label {
+  margin: 30px 0 10px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tech-list li {
+  padding: 6px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.visit-link {
+  display: inline-block;
+  margin-top: 34px;
+  padding: 8px 0 2px;
+  border-bottom: 1px solid currentColor;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.coming-soon {
+  display: inline-block;
+  margin-top: 34px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* About page: a single centred column. */
+.about-page .page-layout {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 620px;
+}
+
+.about-page .page-text {
+  max-width: none;
+}
+
+.facts {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+}
+
+.facts li {
+  display: grid;
+  grid-template-columns: 9em minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 15px;
+}
+
+.facts li span:first-child {
+  color: var(--color-muted);
+}
+
+.facts a {
+  border-bottom: 1px solid currentColor;
+}
+
+/* ==========================================================================
+   Responsive and reduced motion
+   ========================================================================== */
+
+@media (max-width: 760px) {
+  .page-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+    padding-block: 80px 48px;
+  }
+
+  .page-image {
+    justify-self: stretch;
+    max-width: none;
+    max-height: 56vh;
+    aspect-ratio: 4 / 5;
+  }
+
+  .page-text {
+    max-width: none;
+  }
+
+  .facts li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+
+@media (max-width: 600px) {
+  .carousel-stage {
+    height: clamp(200px, 30vh, 280px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name-letter {
+    animation: none;
+    transform: none;
+  }
+
+  .page,
+  .page-image,
+  .page-text {
+    transition: none;
+  }
+}
