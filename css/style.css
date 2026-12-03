@@ -1,4 +1,4 @@
-:root{color-scheme:light;--bg:#fff;--ink:#141312;--mut:#8b8782;--line:#eeebe7}
+:root{color-scheme:light;--bg:#fff;--ink:#141312;--mut:#6f6b66;--line:#eeebe7}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
